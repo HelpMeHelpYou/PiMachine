@@ -1,0 +1,8 @@
+Header		Gpio		l293_car_driver
+34		Ground		ground
+35		24		car_pin
+36		27		car_pin
+37		25		car_pin
+38		28		car_pin
+39		Ground		ground
+40		29		car_pin
