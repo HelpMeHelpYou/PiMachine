@@ -1,0 +1,1 @@
+/usr/bin/cc      CMakeFiles/PiCar.dir/src/PiCar.c.o  -o PiCar -rdynamic 
