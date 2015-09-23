@@ -1,0 +1,1 @@
+/usr/bin/c++       CMakeFiles/pirobocar.dir/main.cpp.o  -o pirobocar -rdynamic 
