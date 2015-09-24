@@ -50,6 +50,7 @@ void pwm_module::poll()
     {
         bool on_off = motors[i].pwm.get_value(tv);
     
+        printf ("%d %d\n",tv.tv_usec,on_off);
         
         bool p1,p2;
     
