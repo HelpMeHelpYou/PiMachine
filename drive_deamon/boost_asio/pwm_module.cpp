@@ -78,7 +78,6 @@ void pwm_module::loop()
 void pwm_module::start (void)
 {
     thr = new boost::thread(boost::bind(&pwm_module::loop, this));
-    thr->start_thread();
 }
 
 void pwm_module :: gpio_init (void)
