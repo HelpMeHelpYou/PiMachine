@@ -15,6 +15,7 @@
 #include "presets.h"
 
 #include <sys/time.h>
+#include <bcm2835.h>
 
 
 struct pwm_motor 
@@ -55,19 +56,21 @@ struct pwm_motor
 private:
     
     struct timeval last_updated;
-    bool on;
+    bool on = 0;
     int ppm =0 ;
-    bool last_value;
+    bool last_value = 0;
     
 };
 
 struct motor
 {
     pwm_motor pwm;
-    motor_pinout * pinout;
-    bool reverse;
+    motor_pinout * pinout = NULL;
+    bool reverse = 0;
     
 };
+
+
 
 
 
@@ -85,13 +88,20 @@ public:
     
     void poll(void);
     
+    void set_pwm (motor_side_t,int promile);
+    void set_pwm (int * promile,unsigned int count );
+    
+    
     motor motors [4];
     
 private:
     motors_pinout pins;
     
-     boost::thread* thr;
+    boost::thread* thr;
 
+    void gpio_init(void);
+    void gpio_deinit (void);
+    
 };
 
 #endif	/* PWM_MODULE_H */

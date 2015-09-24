@@ -35,13 +35,14 @@ OBJECTDIR=${CND_BUILDDIR}/${CND_CONF}/${CND_PLATFORM}
 
 # Object Files
 OBJECTFILES= \
+	${OBJECTDIR}/bcm2835_lib_manager.o \
 	${OBJECTDIR}/main.o \
 	${OBJECTDIR}/presets.o \
 	${OBJECTDIR}/pwm_module.o
 
 
 # C Compiler Flags
-CFLAGS=
+CFLAGS=-std=gnu++11
 
 # CC Compiler Flags
 CCFLAGS=-std=gnu++11
@@ -54,7 +55,7 @@ FFLAGS=
 ASFLAGS=
 
 # Link Libraries and Options
-LDLIBSOPTIONS=-lboost_system -lboost_program_options -lboost_thread
+LDLIBSOPTIONS=-Lgpio -lboost_system -lboost_program_options -lboost_thread -lbcm2835
 
 # Build Targets
 .build-conf: ${BUILD_SUBPROJECTS}
@@ -64,20 +65,25 @@ ${CND_DISTDIR}/${CND_CONF}/${CND_PLATFORM}/boost_asio: ${OBJECTFILES}
 	${MKDIR} -p ${CND_DISTDIR}/${CND_CONF}/${CND_PLATFORM}
 	${LINK.cc} -o ${CND_DISTDIR}/${CND_CONF}/${CND_PLATFORM}/boost_asio ${OBJECTFILES} ${LDLIBSOPTIONS}
 
+${OBJECTDIR}/bcm2835_lib_manager.o: bcm2835_lib_manager.cpp 
+	${MKDIR} -p ${OBJECTDIR}
+	${RM} "$@.d"
+	$(COMPILE.cc) -g -Igpio -MMD -MP -MF "$@.d" -o ${OBJECTDIR}/bcm2835_lib_manager.o bcm2835_lib_manager.cpp
+
 ${OBJECTDIR}/main.o: main.cpp 
 	${MKDIR} -p ${OBJECTDIR}
 	${RM} "$@.d"
-	$(COMPILE.cc) -g -MMD -MP -MF "$@.d" -o ${OBJECTDIR}/main.o main.cpp
+	$(COMPILE.cc) -g -Igpio -MMD -MP -MF "$@.d" -o ${OBJECTDIR}/main.o main.cpp
 
 ${OBJECTDIR}/presets.o: presets.cpp 
 	${MKDIR} -p ${OBJECTDIR}
 	${RM} "$@.d"
-	$(COMPILE.cc) -g -MMD -MP -MF "$@.d" -o ${OBJECTDIR}/presets.o presets.cpp
+	$(COMPILE.cc) -g -Igpio -MMD -MP -MF "$@.d" -o ${OBJECTDIR}/presets.o presets.cpp
 
 ${OBJECTDIR}/pwm_module.o: pwm_module.cpp 
 	${MKDIR} -p ${OBJECTDIR}
 	${RM} "$@.d"
-	$(COMPILE.cc) -g -MMD -MP -MF "$@.d" -o ${OBJECTDIR}/pwm_module.o pwm_module.cpp
+	$(COMPILE.cc) -g -Igpio -MMD -MP -MF "$@.d" -o ${OBJECTDIR}/pwm_module.o pwm_module.cpp
 
 # Subprojects
 .build-subprojects:

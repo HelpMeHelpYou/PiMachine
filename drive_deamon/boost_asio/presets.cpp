@@ -27,6 +27,7 @@ bool presets::load(std::string  filename)
     if (!file.is_open())
     {
         std::cout<< " no presets file detected";
+        exit (1);
         return 0;
     }
     else
@@ -53,8 +54,8 @@ bool presets::load(std::string  filename)
     LOAD_VALUE_MOTOR(rear_left,pin2);
     LOAD_VALUE_MOTOR(rear_left,pine);
     
+    file.close();
     
-   
 }
 
 
@@ -62,5 +63,4 @@ bool presets::load(std::string  filename)
 template< typename T > void presets::__load_value(T & value, std::string name,T  default_value)
 {
   value =  this->pt.get(boost::property_tree::path(name),default_value);
-  printf ("%d\n",value);
 }

@@ -27,6 +27,8 @@ enum motor_side_t
     rear_left = 3
 };
 
+#define MOTOR_SIDE_COUNT 4
+
 struct motor_pinout
 {
     unsigned int pin1;
@@ -66,12 +68,14 @@ public:
     presets(std::string);
     bool load (std::string );
     presets(const presets& orig);
-    virtual ~presets();   
+    virtual ~presets();  
+    
+    boost::property_tree::ptree pt;
 
    
 private:
     
-    boost::property_tree::ptree pt;
+    
 
 #define LOAD_VALUE_MOTOR(motor,val) __load_value ( motors[motor].val ,std::string( #motor "." #val ) , motors[motor].val )  
     

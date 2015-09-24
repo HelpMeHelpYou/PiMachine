@@ -4,6 +4,8 @@
     <logicalFolder name="HeaderFiles"
                    displayName="Header Files"
                    projectFiles="true">
+      <itemPath>gpio/bcm2835.h</itemPath>
+      <itemPath>bcm2835_lib_manager.h</itemPath>
       <itemPath>config.h</itemPath>
       <itemPath>presets.h</itemPath>
       <itemPath>pwm_module.h</itemPath>
@@ -15,6 +17,7 @@
     <logicalFolder name="SourceFiles"
                    displayName="Source Files"
                    projectFiles="true">
+      <itemPath>bcm2835_lib_manager.cpp</itemPath>
       <itemPath>main.cpp</itemPath>
       <itemPath>presets.cpp</itemPath>
       <itemPath>pwm_module.cpp</itemPath>
@@ -40,18 +43,34 @@
         <rebuildPropChanged>false</rebuildPropChanged>
       </toolsSet>
       <compileType>
+        <cTool>
+          <commandLine>-std=gnu++11</commandLine>
+        </cTool>
         <ccTool>
+          <incDir>
+            <pElem>gpio</pElem>
+          </incDir>
           <commandLine>-std=gnu++11</commandLine>
         </ccTool>
         <linkerTool>
+          <linkerAddLib>
+            <pElem>gpio</pElem>
+          </linkerAddLib>
           <linkerLibItems>
             <linkerOptionItem>-lboost_system</linkerOptionItem>
             <linkerOptionItem>-lboost_program_options</linkerOptionItem>
             <linkerOptionItem>-lboost_thread</linkerOptionItem>
+            <linkerLibLibItem>bcm2835</linkerLibLibItem>
           </linkerLibItems>
         </linkerTool>
       </compileType>
+      <item path="bcm2835_lib_manager.cpp" ex="false" tool="1" flavor2="0">
+      </item>
+      <item path="bcm2835_lib_manager.h" ex="false" tool="3" flavor2="0">
+      </item>
       <item path="config.h" ex="false" tool="3" flavor2="0">
+      </item>
+      <item path="gpio/bcm2835.h" ex="false" tool="3" flavor2="0">
       </item>
       <item path="main.cpp" ex="false" tool="1" flavor2="0">
       </item>
@@ -84,7 +103,13 @@
           <developmentMode>5</developmentMode>
         </asmTool>
       </compileType>
+      <item path="bcm2835_lib_manager.cpp" ex="false" tool="1" flavor2="0">
+      </item>
+      <item path="bcm2835_lib_manager.h" ex="false" tool="3" flavor2="0">
+      </item>
       <item path="config.h" ex="false" tool="3" flavor2="0">
+      </item>
+      <item path="gpio/bcm2835.h" ex="false" tool="3" flavor2="0">
       </item>
       <item path="main.cpp" ex="false" tool="1" flavor2="0">
       </item>

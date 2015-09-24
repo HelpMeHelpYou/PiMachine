@@ -20,8 +20,6 @@
 #include "presets.h"
 #include "pwm_module.h"
 
-
-
 /*
  * 
  */
@@ -34,18 +32,18 @@ void client_session(boost::shared_ptr<boost::asio::ip::tcp::socket> sock) {
     }
 }
 
-
 int main(int argc, char** argv) {
 
     presets sets;
-    
+
     system("pwd");
-    
+
     boost::program_options::options_description desc("Allowed options");
 
     desc.add_options()
             ("help", "produce help message")
             ("config", boost::program_options::value<std::string>(), "path to config file" DEFAULT_CONFIG_PATH)
+            ("test", boost::program_options::value<std::string>(), "test: run all engines")
             ("client", boost::program_options::value<std::string>(), "run program as client")
             ("server", boost::program_options::value<std::string>(), "run program as server")
             ("port", boost::program_options::value<unsigned int>(), "port")
@@ -58,6 +56,24 @@ int main(int argc, char** argv) {
     boost::asio::ip::address_v4 address = boost::asio::ip::address_v4::from_string(DEFAULT_HOST_ADDRESS);
     unsigned int port;
     std::string str;
+
+
+    if (vm.count("config")) {
+        sets.load(std::string(vm["config"].as<std::string>()));
+    }
+    else {
+        sets.load("/etc/pirobocar/drive_deamon/config.ini");
+    }
+
+
+    if (vm.count("port")) {
+        port = vm["port"].as<unsigned int>();
+        std::cout << "port is " << port << "\n";
+
+    } else {
+        port = sets.pt.get("common.port", 2222U);
+    }
+
 
 
 
@@ -74,49 +90,37 @@ int main(int argc, char** argv) {
         }
     }
 
-    if (vm.count("port")) {
-        port = vm["port"].as<unsigned int>();
-        std::cout << "port is " << port << "\n";
 
-    } else {
-        port = 2222;
+
+
+
+    pwm_module pwm(sets);
+
+    if (vm.count("test")) {
+        int pwms [4] = {100, 100, 100, 100};
+        pwm.set_pwm((int *) &pwms, 4);
 
     }
-    
-        if (vm.count("config")) {
-        sets.load(  std::string( vm["config"].as<std::string>())   );
-
-    } else {
-        port = 2222;
+    else {
     }
 
-
-    
-    pwm_module pwm (sets);
-    
     pwm.start();
-    
-    
-    
+
+
+
     boost::asio::io_service service;
     boost::asio::ip::tcp::endpoint ep(address, port);
     boost::asio::ip::tcp::socket sock(service);
-
     boost::asio::ip::tcp::acceptor acc(service, ep);
-    
-    
-    
-   while (true) {
+
+
+
+    while (true) {
         boost::shared_ptr<boost::asio::ip::tcp::socket> sock(new boost::asio::ip::tcp::socket(service));
         acc.accept(*sock);
         boost::thread(boost::bind(client_session, sock));
     }
 
-    
-
-
-
-    //system("sleep 10");
 
 
 
