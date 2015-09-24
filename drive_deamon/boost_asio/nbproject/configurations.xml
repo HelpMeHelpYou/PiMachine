@@ -44,9 +44,11 @@
       </toolsSet>
       <compileType>
         <cTool>
+          <commandlineTool>gcc-4.8</commandlineTool>
           <commandLine>-std=gnu++11</commandLine>
         </cTool>
         <ccTool>
+          <commandlineTool>g++-4.8</commandlineTool>
           <incDir>
             <pElem>gpio</pElem>
           </incDir>

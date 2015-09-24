@@ -14,9 +14,9 @@ GREP=grep
 NM=nm
 CCADMIN=CCadmin
 RANLIB=ranlib
-CC=gcc
-CCC=g++
-CXX=g++
+CC=gcc-4.8
+CCC=g++-4.8
+CXX=g++-4.8
 FC=gfortran
 AS=as
 
