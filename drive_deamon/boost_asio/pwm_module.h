@@ -41,7 +41,7 @@ struct pwm_motor
         else
             ppm -= usecs * abs(pwm_promille);
         
-        last_value = (ppm > 0);
+        last_value = (ppm < 0);
         last_updated = current_time;
         
         return last_value;
