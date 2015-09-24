@@ -1,8 +1,9 @@
 Header		Gpio		l293_car_driver
+33		23		car_pin		a_pin2		13
 34		Ground		ground
-35		24		car_pin
-36		27		car_pin
-37		25		car_pin
-38		28		car_pin
-39		Ground		ground
-40		29		car_pin
+35		24		car_pin		b_pin2		19
+36		27		car_pin		a_enable	16
+37		25		car_pin		b_enable	26
+38		28		car_pin		a_pin1		20
+39		Ground		ground				
+40		29		car_pin		b_pin1		21
