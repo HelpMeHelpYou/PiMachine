@@ -14,6 +14,8 @@ pwm_module::pwm_module(motors_pinout p) : pins(p) {
     motors[rear_left].pinout = &(p.motors[rear_left]);
     motors[rear_right].pinout = &(p.motors[rear_right]);
     
+    gpio_init();
+    
     for (int i =0; i < MOTOR_SIDE_COUNT ; i++)
     {
              
