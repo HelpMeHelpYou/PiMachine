@@ -55,6 +55,7 @@
           <commandLine>-std=gnu++11</commandLine>
         </ccTool>
         <linkerTool>
+          <output>${CND_DISTDIR}/${CND_CONF}/${CND_PLATFORM}/boost_asio</output>
           <linkerAddLib>
             <pElem>gpio</pElem>
           </linkerAddLib>
