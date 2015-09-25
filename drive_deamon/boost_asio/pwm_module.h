@@ -14,63 +14,13 @@
 #include <stdio.h>
 
 #include "presets.h"
+#include "pwm_motor.h"
 
 #include <sys/time.h>
 #include <bcm2835.h>
 
 
-struct pwm_motor 
-{
-    
-    int pwm_promille;
-    
-    unsigned quant_usecs_size =100;
 
-    bool get_value (struct timeval current_time)
-    {
-        if (!on)
-        {
-            last_updated=current_time;
-            last_value =0;
-		on = 1;
-            return last_value;
-        }
-        
-        unsigned int usecs = (current_time.tv_sec - last_updated.tv_sec) * 1000000 + (current_time.tv_usec - last_updated.tv_usec);
-        
-        if (last_value)
-            ppm =+ usecs * abs(1000-pwm_promille);
-        else
-            ppm -= usecs * abs(pwm_promille);
- 	printf ("%d\n",ppm);       
-        last_value = (ppm < 0);
-        last_updated = current_time;
-        
-        return last_value;
-    }
-    
-     void disable (void)
-    {
-        this->on = 0;
-    }
-    
-    
-private:
-    
-    struct timeval last_updated;
-    bool on = 0;
-    int ppm =0 ;
-    bool last_value = 0;
-    
-};
-
-struct motor
-{
-    pwm_motor pwm;
-    motor_pinout * pinout = NULL;
-    bool reverse = 0;
-    
-};
 
 
 

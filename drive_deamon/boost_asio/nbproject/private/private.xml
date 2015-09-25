@@ -14,6 +14,7 @@
             <file>file:/home/lemz/Ivanov_VA/pimachine/drive_deamon/boost_asio/gpio/bcm2835.h</file>
             <file>file:/home/lemz/Ivanov_VA/pimachine/drive_deamon/boost_asio/pwm_module.cpp</file>
             <file>file:/home/lemz/Ivanov_VA/pimachine/drive_deamon/boost_asio/main.cpp</file>
+            <file>file:/home/lemz/Ivanov_VA/pimachine/drive_deamon/boost_asio/gpio/bcm2835-1.46/src/bcm2835.c</file>
             <file>file:/home/lemz/Ivanov_VA/pimachine/drive_deamon/boost_asio/bcm2835_lib_manager.h</file>
             <file>file:/home/lemz/Ivanov_VA/pimachine/drive_deamon/boost_asio/bcm2835_lib_manager.cpp</file>
         </group>

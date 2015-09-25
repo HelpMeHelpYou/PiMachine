@@ -38,7 +38,8 @@ OBJECTFILES= \
 	${OBJECTDIR}/bcm2835_lib_manager.o \
 	${OBJECTDIR}/main.o \
 	${OBJECTDIR}/presets.o \
-	${OBJECTDIR}/pwm_module.o
+	${OBJECTDIR}/pwm_module.o \
+	${OBJECTDIR}/pwm_motor.o
 
 
 # C Compiler Flags
@@ -84,6 +85,11 @@ ${OBJECTDIR}/pwm_module.o: pwm_module.cpp
 	${MKDIR} -p ${OBJECTDIR}
 	${RM} "$@.d"
 	$(COMPILE.cc) -g -Igpio -MMD -MP -MF "$@.d" -o ${OBJECTDIR}/pwm_module.o pwm_module.cpp
+
+${OBJECTDIR}/pwm_motor.o: pwm_motor.cpp 
+	${MKDIR} -p ${OBJECTDIR}
+	${RM} "$@.d"
+	$(COMPILE.cc) -g -Igpio -MMD -MP -MF "$@.d" -o ${OBJECTDIR}/pwm_motor.o pwm_motor.cpp
 
 # Subprojects
 .build-subprojects:
