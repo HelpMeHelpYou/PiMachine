@@ -14,6 +14,7 @@ extern "C" {
 
 #define DEFAULT_CONFIG_PATH "/etc/pirobocar/config.ini"
 #define DEFAULT_HOST_ADDRESS "127.0.0.1"
+#define DEFAULT_PORT 9001
     
 #define MOTOR_SECTION_NAME "motors_pinout"
     

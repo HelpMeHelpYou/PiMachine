@@ -34,19 +34,17 @@ void client_session(boost::shared_ptr<boost::asio::ip::tcp::socket> sock) {
 
 int main(int argc, char** argv) {
 
-    presets sets;
-
-    system("pwd");
-
+    std::string filename_presets;
+    unsigned int port;
+    
     boost::program_options::options_description desc("Allowed options");
-
     desc.add_options()
-            ("help", "produce help message")
-            ("config", boost::program_options::value<std::string>(), "path to config file" DEFAULT_CONFIG_PATH)
+            ("help,h", "produce help message")
+            ("config,c", 
+            boost::program_options::value<std::string>(&filename_presets)->default_value(DEFAULT_CONFIG_PATH),
+            "path to config file" )
             ("test", boost::program_options::value<std::string>(), "test: run all engines")
-            ("client", boost::program_options::value<std::string>(), "run program as client")
-            ("server", boost::program_options::value<std::string>(), "run program as server")
-            ("port", boost::program_options::value<unsigned int>(), "port")
+            ("port,p", boost::program_options::value<unsigned int>(&port)->default_value(DEFAULT_PORT), "port")
             ("version", "Version of program");
 
     boost::program_options::variables_map vm;
@@ -57,17 +55,10 @@ int main(int argc, char** argv) {
     unsigned int port;
     std::string str;
 
-
-    if (vm.count("config")) {
-        sets.load(std::string(vm["config"].as<std::string>()));
-    }
-    else {
-        sets.load("/etc/pirobocar/drive_deamon/config.ini");
-    }
-
-
+    presets sets;
+     
+     
     if (vm.count("port")) {
-        port = vm["port"].as<unsigned int>();
         std::cout << "port is " << port << "\n";
 
     } else {

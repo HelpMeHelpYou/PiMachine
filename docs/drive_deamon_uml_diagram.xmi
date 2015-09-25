@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XMI verified="false" xmi.version="1.2" timestamp="2015-09-25T20:03:31" xmlns:UML="http://schema.omg.org/spec/UML/1.3">
+ <XMI.header>
+  <XMI.documentation>
+   <XMI.exporter>umbrello uml modeller http://umbrello.kde.org</XMI.exporter>
+   <XMI.exporterVersion>1.6.4</XMI.exporterVersion>
+   <XMI.exporterEncoding>UnicodeUTF8</XMI.exporterEncoding>
+  </XMI.documentation>
+  <XMI.metamodel xmi.version="1.3" href="UML.xml" xmi.name="UML"/>
+ </XMI.header>
+ <XMI.content>
+  <UML:Model isSpecification="false" isAbstract="false" isLeaf="false" xmi.id="m1" isRoot="false" name="UML Model">
+   <UML:Namespace.ownedElement>
+    <UML:Stereotype visibility="public" isSpecification="false" namespace="m1" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="folder" name="folder"/>
+    <UML:Stereotype visibility="public" isSpecification="false" namespace="m1" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="datatype" name="datatype"/>
+    <UML:Model stereotype="folder" visibility="public" isSpecification="false" namespace="m1" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="Logical View" name="Logical View">
+     <UML:Namespace.ownedElement>
+      <UML:Package stereotype="folder" visibility="public" isSpecification="false" namespace="Logical View" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="Datatypes" name="Datatypes">
+       <UML:Namespace.ownedElement>
+        <UML:DataType stereotype="datatype" visibility="public" isSpecification="false" namespace="Datatypes" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="1CzRC2EGxJgJ" name="int"/>
+        <UML:DataType stereotype="datatype" visibility="public" isSpecification="false" namespace="Datatypes" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="xxNrXOQBjGqc" name="char"/>
+        <UML:DataType stereotype="datatype" visibility="public" isSpecification="false" namespace="Datatypes" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="2o3Nvu5w73LH" name="bool"/>
+        <UML:DataType stereotype="datatype" visibility="public" isSpecification="false" namespace="Datatypes" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="5ZY0sCJp7fge" name="float"/>
+        <UML:DataType stereotype="datatype" visibility="public" isSpecification="false" namespace="Datatypes" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="14pkKgNMUOiP" name="double"/>
+        <UML:DataType stereotype="datatype" visibility="public" isSpecification="false" namespace="Datatypes" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="InLNogdtD9u5" name="short"/>
+        <UML:DataType stereotype="datatype" visibility="public" isSpecification="false" namespace="Datatypes" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="JBsQqW5sauav" name="long"/>
+        <UML:DataType stereotype="datatype" visibility="public" isSpecification="false" namespace="Datatypes" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="avF2HxRajkvX" name="unsigned int"/>
+        <UML:DataType stereotype="datatype" visibility="public" isSpecification="false" namespace="Datatypes" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="OWRbfJeyUWNJ" name="unsigned short"/>
+        <UML:DataType stereotype="datatype" visibility="public" isSpecification="false" namespace="Datatypes" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="0S9bMjUvfjvu" name="unsigned long"/>
+        <UML:DataType stereotype="datatype" visibility="public" isSpecification="false" namespace="Datatypes" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="hNUO5OvUuK5Y" name="string"/>
+       </UML:Namespace.ownedElement>
+      </UML:Package>
+      <UML:Class visibility="public" isSpecification="false" namespace="Logical View" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="diW6CtPDJYme" name="motor_pinout">
+       <UML:Classifier.feature>
+        <UML:Attribute visibility="public" isSpecification="false" xmi.id="dwNYGQ6s8ayJ" type="1CzRC2EGxJgJ" name="pin1"/>
+        <UML:Attribute visibility="public" isSpecification="false" xmi.id="SNWltIP8Ww1T" type="1CzRC2EGxJgJ" name="pin2"/>
+        <UML:Attribute visibility="public" isSpecification="false" xmi.id="Po6C365h2SFH" type="1CzRC2EGxJgJ" name="pine"/>
+       </UML:Classifier.feature>
+      </UML:Class>
+      <UML:Class visibility="public" isSpecification="false" namespace="Logical View" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="rJ9xt7GLSm5L" name="motors_pinout">
+       <UML:GeneralizableElement.generalization>
+        <UML:Generalization xmi.idref="E7jAemHtjPjn"/>
+       </UML:GeneralizableElement.generalization>
+       <UML:Classifier.feature>
+        <UML:Attribute visibility="public" isSpecification="false" xmi.id="iAO81SmHl5R7" type="diW6CtPDJYme" name="motors"/>
+       </UML:Classifier.feature>
+      </UML:Class>
+      <UML:Association visibility="public" isSpecification="false" namespace="Logical View" xmi.id="JvUZzTrBVqMz" name="">
+       <UML:Association.connection>
+        <UML:AssociationEnd changeability="changeable" visibility="public" isNavigable="true" isSpecification="false" xmi.id="4oJZNcy39g9T" type="diW6CtPDJYme" name="" aggregation="composite"/>
+        <UML:AssociationEnd changeability="changeable" visibility="public" isNavigable="true" isSpecification="false" xmi.id="TYokPhRiatFZ" type="rJ9xt7GLSm5L" name="" aggregation="none"/>
+       </UML:Association.connection>
+      </UML:Association>
+      <UML:Association visibility="public" isSpecification="false" namespace="Logical View" xmi.id="K7inx3n2r6bF" name="">
+       <UML:Association.connection>
+        <UML:AssociationEnd changeability="changeable" visibility="public" isNavigable="true" isSpecification="false" xmi.id="gXGnDOHgw3RL" type="rJ9xt7GLSm5L" name="" aggregation="composite"/>
+        <UML:AssociationEnd changeability="changeable" visibility="public" isNavigable="true" isSpecification="false" xmi.id="iq1IhHp0OVnL" type="diW6CtPDJYme" name="" aggregation="none"/>
+       </UML:Association.connection>
+      </UML:Association>
+      <UML:Association visibility="public" isSpecification="false" namespace="Logical View" xmi.id="YYLQcvdISr4e" name="">
+       <UML:Association.connection>
+        <UML:AssociationEnd changeability="changeable" visibility="public" isNavigable="true" isSpecification="false" xmi.id="FJKCMjV4XXKD" type="diW6CtPDJYme" name="" aggregation="composite"/>
+        <UML:AssociationEnd changeability="changeable" visibility="public" isNavigable="true" isSpecification="false" xmi.id="o7DAcyTBXnZ7" type="rJ9xt7GLSm5L" name="" aggregation="none"/>
+       </UML:Association.connection>
+      </UML:Association>
+      <UML:Association visibility="public" isSpecification="false" namespace="Logical View" xmi.id="mw9IRRVDYgNA" name="">
+       <UML:Association.connection>
+        <UML:AssociationEnd changeability="changeable" visibility="public" isNavigable="true" isSpecification="false" xmi.id="erJ9cqHK0fQ2" type="rJ9xt7GLSm5L" name="" aggregation="composite"/>
+        <UML:AssociationEnd changeability="changeable" visibility="public" isNavigable="true" isSpecification="false" multiplicity="1..*" xmi.id="7BHsGix0c4I2" type="diW6CtPDJYme" name="" aggregation="none"/>
+       </UML:Association.connection>
+      </UML:Association>
+      <UML:Class visibility="public" isSpecification="false" namespace="Logical View" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="VnF3RbB6QVD2" name="presets">
+       <UML:Classifier.feature>
+        <UML:Operation visibility="public" isSpecification="false" isQuery="false" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="FzAr3QtWC7Zd" name="load">
+         <UML:BehavioralFeature.parameter>
+          <UML:Parameter kind="return" xmi.id="z5DxTCckqhZo" type="2o3Nvu5w73LH"/>
+          <UML:Parameter visibility="private" isSpecification="false" xmi.id="ilj8ExAVPUnX" type="hNUO5OvUuK5Y" value="" name="filename"/>
+         </UML:BehavioralFeature.parameter>
+        </UML:Operation>
+       </UML:Classifier.feature>
+      </UML:Class>
+      <UML:Generalization discriminator="" visibility="public" isSpecification="false" namespace="Logical View" child="rJ9xt7GLSm5L" xmi.id="E7jAemHtjPjn" parent="VnF3RbB6QVD2" name=""/>
+      <UML:Class visibility="public" isSpecification="false" namespace="Logical View" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="engNBP810Q1h" name="pwm_module">
+       <UML:Classifier.feature>
+        <UML:Operation visibility="public" isSpecification="false" isQuery="false" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="x3l6xHvZ3ZxE" name="start">
+         <UML:BehavioralFeature.parameter>
+          <UML:Parameter kind="return" xmi.id="kzMYV1ubPbyx" type="2o3Nvu5w73LH"/>
+         </UML:BehavioralFeature.parameter>
+        </UML:Operation>
+        <UML:Operation visibility="public" isSpecification="false" isQuery="false" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="KA3a3wxy0j4v" name="poll"/>
+        <UML:Operation visibility="public" isSpecification="false" isQuery="false" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="0xV1XQDUTQRx" name="set_pwm">
+         <UML:BehavioralFeature.parameter>
+          <UML:Parameter visibility="private" isSpecification="false" xmi.id="1VQVtpSUs7vd" type="1CzRC2EGxJgJ" value="" name="promile_pwm[]"/>
+         </UML:BehavioralFeature.parameter>
+        </UML:Operation>
+       </UML:Classifier.feature>
+      </UML:Class>
+      <UML:Association visibility="public" isSpecification="false" namespace="Logical View" xmi.id="phUbDHg8C0Si" name="">
+       <UML:Association.connection>
+        <UML:AssociationEnd changeability="changeable" visibility="public" isNavigable="true" isSpecification="false" multiplicity="1" xmi.id="biEfKDcle44B" type="engNBP810Q1h" name="" aggregation="composite"/>
+        <UML:AssociationEnd changeability="changeable" visibility="public" isNavigable="true" isSpecification="false" multiplicity="1" xmi.id="Oz2rZbiMGAxT" type="rJ9xt7GLSm5L" name="" aggregation="none"/>
+       </UML:Association.connection>
+      </UML:Association>
+      <UML:Class visibility="public" isSpecification="false" namespace="Logical View" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="EnwQBV9aO1hm" name="pwm_motor">
+       <UML:Classifier.feature>
+        <UML:Operation visibility="public" isSpecification="false" isQuery="false" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="PlXWZaoqkfWw" name="get_value">
+         <UML:BehavioralFeature.parameter>
+          <UML:Parameter kind="return" xmi.id="5uDItbR5zAqr" type="2o3Nvu5w73LH"/>
+          <UML:Parameter visibility="private" isSpecification="false" xmi.id="FypbIRixGGrg" type="JCsiEaStOLd7" value="" name="time"/>
+         </UML:BehavioralFeature.parameter>
+        </UML:Operation>
+        <UML:Operation visibility="public" isSpecification="false" isQuery="false" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="nZbEeU62FdYm" name="disable"/>
+       </UML:Classifier.feature>
+      </UML:Class>
+      <UML:Class visibility="public" isSpecification="false" namespace="Logical View" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="JCsiEaStOLd7" name="timeval"/>
+      <UML:Association visibility="public" isSpecification="false" namespace="Logical View" xmi.id="BNbw07sD6goM" name="">
+       <UML:Association.connection>
+        <UML:AssociationEnd changeability="changeable" visibility="public" isNavigable="true" isSpecification="false" multiplicity="1" xmi.id="5WHLm8zZhamJ" type="engNBP810Q1h" name="" aggregation="composite"/>
+        <UML:AssociationEnd changeability="changeable" visibility="public" isNavigable="true" isSpecification="false" multiplicity="1..*" xmi.id="3qLGSs3dDcXD" type="EnwQBV9aO1hm" name="" aggregation="none"/>
+       </UML:Association.connection>
+      </UML:Association>
+      <UML:Association visibility="public" isSpecification="false" namespace="Logical View" xmi.id="f7eHtuLYD1N8" name="">
+       <UML:Association.connection>
+        <UML:AssociationEnd changeability="changeable" visibility="public" isNavigable="true" isSpecification="false" xmi.id="CQlnsBQXiAve" type="diW6CtPDJYme" name="" aggregation="none"/>
+        <UML:AssociationEnd changeability="changeable" visibility="public" isNavigable="true" isSpecification="false" xmi.id="Km7xgjYJqAbh" type="EnwQBV9aO1hm" name="" aggregation="none"/>
+       </UML:Association.connection>
+      </UML:Association>
+      <UML:Class visibility="public" isSpecification="false" namespace="Logical View" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="JEOzOIej4jei" name="network_module"/>
+      <UML:Association visibility="public" isSpecification="false" namespace="Logical View" xmi.id="k7QhHGYYVvXr" name="">
+       <UML:Association.connection>
+        <UML:AssociationEnd changeability="changeable" visibility="public" isNavigable="true" isSpecification="false" xmi.id="B9YFsCxGMyWh" type="engNBP810Q1h" name="" aggregation="none"/>
+        <UML:AssociationEnd changeability="changeable" visibility="public" isNavigable="true" isSpecification="false" xmi.id="ZQ62ZmOHrmy6" type="JEOzOIej4jei" name="" aggregation="none"/>
+       </UML:Association.connection>
+      </UML:Association>
+     </UML:Namespace.ownedElement>
+     <XMI.extension xmi.extender="umbrello">
+      <diagrams>
+       <diagram showopsig="1" linecolor="#ff0000" snapx="25" showattribassocs="1" snapy="25" linewidth="0" showattsig="1" textcolor="#000000" isopen="1" showpackage="1" showpubliconly="1" showstereotype="1" name="class diagram" font="Sans Serif,9,-1,0,50,0,0,0,0,0" canvasheight="1333" canvaswidth="2159" localid="-1" snapcsgrid="0" showgrid="0" showops="1" griddotcolor="#d3d3d3" backgroundcolor="#ffffff" usefillcolor="1" fillcolor="#ffff00" zoom="100" xmi.id="eMrhtmxQL9ti" documentation="" showscope="1" snapgrid="0" showatts="1" type="1">
+        <widgets>
+         <classwidget linecolor="#ff0000" usesdiagramfillcolor="0" linewidth="0" showoperations="1" textcolor="#000000" usesdiagramusefillcolor="0" showpubliconly="1" showpackage="1" x="-1945" showattsigs="601" showstereotype="1" y="-1154" showattributes="1" font="Sans Serif,9,-1,0,75,0,0,0,0,0" localid="FGZuxSpcpH0t" width="102" isinstance="0" usefillcolor="1" fillcolor="#ffff00" xmi.id="diW6CtPDJYme" showscope="1" height="151" showopsigs="601"/>
+         <classwidget linecolor="#ff0000" usesdiagramfillcolor="0" linewidth="0" showoperations="1" textcolor="#000000" usesdiagramusefillcolor="0" showpubliconly="1" showpackage="1" x="-1710" showattsigs="601" showstereotype="1" y="-1133" showattributes="1" font="Sans Serif,9,-1,0,75,0,0,0,0,0" localid="2URYRS2oG60K" width="159" isinstance="0" usefillcolor="1" fillcolor="#ffff00" xmi.id="rJ9xt7GLSm5L" showscope="1" height="141" showopsigs="601"/>
+         <classwidget linecolor="#ff0000" usesdiagramfillcolor="0" linewidth="0" showoperations="1" textcolor="#000000" usesdiagramusefillcolor="0" showpubliconly="1" showpackage="1" x="-1734" showattsigs="601" showstereotype="1" y="-807" showattributes="1" font="Sans Serif,9,-1,0,75,0,0,0,0,0" localid="JUMK7kKEvZ49" width="205" isinstance="0" usefillcolor="1" fillcolor="#ffff00" xmi.id="VnF3RbB6QVD2" showscope="1" height="67" showopsigs="601"/>
+         <classwidget linecolor="#ff0000" usesdiagramfillcolor="0" linewidth="0" showoperations="1" textcolor="#000000" usesdiagramusefillcolor="0" showpubliconly="1" showpackage="1" x="-1350" showattsigs="601" showstereotype="1" y="-1138" showattributes="1" font="Sans Serif,9,-1,5,75,0,0,0,0,0" localid="He5rzcdFIsvP" width="223" isinstance="0" usefillcolor="1" fillcolor="#ffff00" xmi.id="engNBP810Q1h" showscope="1" height="192" showopsigs="601"/>
+         <classwidget linecolor="none" usesdiagramfillcolor="0" linewidth="0" showoperations="1" textcolor="#000000" usesdiagramusefillcolor="0" showpubliconly="1" showpackage="1" x="-1342" showattsigs="601" showstereotype="1" y="-1302" showattributes="1" font="Sans Serif,9,-1,5,75,0,0,0,0,0" localid="hqtkjLGTJazo" width="214" isinstance="0" usefillcolor="1" fillcolor="#ffff00" xmi.id="EnwQBV9aO1hm" showscope="1" height="90" showopsigs="601"/>
+         <classwidget linecolor="none" usesdiagramfillcolor="0" linewidth="0" showoperations="1" textcolor="#000000" usesdiagramusefillcolor="0" showpubliconly="1" showpackage="1" x="-1855" showattsigs="601" showstereotype="1" y="-1273" showattributes="1" font="Sans Serif,9,-1,5,75,0,0,0,0,0" localid="frawPXixR5tu" width="62" isinstance="0" usefillcolor="1" fillcolor="#ffff00" xmi.id="JCsiEaStOLd7" showscope="1" height="28" showopsigs="601"/>
+         <classwidget linecolor="none" usesdiagramfillcolor="0" linewidth="0" showoperations="1" textcolor="#000000" usesdiagramusefillcolor="0" showpubliconly="1" showpackage="1" x="-1313" showattsigs="601" showstereotype="1" y="-796" showattributes="1" font="Sans Serif,9,-1,0,75,0,0,0,0,0" localid="QC1GKavPV9iM" width="173" isinstance="0" usefillcolor="1" fillcolor="#ffff00" xmi.id="JEOzOIej4jei" showscope="1" height="297" showopsigs="601"/>
+        </widgets>
+        <messages/>
+        <associations>
+         <assocwidget indexa="1" indexb="1" usesdiagramusefillcolor="0" widgetaid="rJ9xt7GLSm5L" usesdiagramfillcolor="0" fillcolor="#ffff00" linecolor="#ff0000" seqnum="" totalcounta="2" xmi.id="mw9IRRVDYgNA" widgetbid="diW6CtPDJYme" totalcountb="2" type="510" textcolor="#000000" usefillcolor="1" linewidth="0" font="Sans Serif,9,-1,0,50,0,0,0,0,0">
+          <linepath layout="Polyline">
+           <startpoint startx="-1710" starty="-1075"/>
+           <endpoint endx="-1843" endy="-1075"/>
+          </linepath>
+          <floatingtext linecolor="none" usesdiagramfillcolor="1" linewidth="none" textcolor="none" usesdiagramusefillcolor="1" x="-1841" showstereotype="1" y="-1095" text="1..*" font="Sans Serif,9,-1,5,50,0,0,0,0,0" localid="xvLMWbGY6e1z" pretext="" role="702" width="29" isinstance="0" posttext="" usefillcolor="1" fillcolor="none" xmi.id="TRRJWMvrUZZt" height="18"/>
+         </assocwidget>
+         <assocwidget indexa="1" indexb="1" usesdiagramusefillcolor="0" widgetaid="rJ9xt7GLSm5L" usesdiagramfillcolor="0" fillcolor="#ffff00" linecolor="none" seqnum="" totalcounta="2" xmi.id="E7jAemHtjPjn" widgetbid="VnF3RbB6QVD2" totalcountb="2" type="500" textcolor="none" usefillcolor="1" linewidth="none" font="Sans Serif,9,-1,0,50,0,0,0,0,0">
+          <linepath layout="Polyline">
+           <startpoint startx="-1632" starty="-992"/>
+           <endpoint endx="-1632" endy="-807"/>
+          </linepath>
+         </assocwidget>
+         <assocwidget indexa="1" indexb="1" usesdiagramusefillcolor="0" widgetaid="engNBP810Q1h" usesdiagramfillcolor="0" fillcolor="#ffff00" linecolor="#ff0000" seqnum="" totalcounta="2" xmi.id="phUbDHg8C0Si" widgetbid="rJ9xt7GLSm5L" totalcountb="2" type="510" textcolor="#000000" usefillcolor="1" linewidth="0" font="Sans Serif,9,-1,0,50,0,0,0,0,0">
+          <linepath layout="Polyline">
+           <startpoint startx="-1350" starty="-1018"/>
+           <endpoint endx="-1551" endy="-1018"/>
+          </linepath>
+          <floatingtext linecolor="none" usesdiagramfillcolor="1" linewidth="none" textcolor="none" usesdiagramusefillcolor="1" x="-1368" showstereotype="1" y="-1038" text="1" font="Sans Serif,9,-1,5,50,0,0,0,0,0" localid="RbbdZ1K8jWn1" pretext="" role="701" width="16" isinstance="0" posttext="" usefillcolor="1" fillcolor="none" xmi.id="kQmMSrXqoXhN" height="18"/>
+          <floatingtext linecolor="none" usesdiagramfillcolor="1" linewidth="none" textcolor="none" usesdiagramusefillcolor="1" x="-1549" showstereotype="1" y="-1038" text="1" font="Sans Serif,9,-1,5,50,0,0,0,0,0" localid="6PhNacqzCQbl" pretext="" role="702" width="16" isinstance="0" posttext="" usefillcolor="1" fillcolor="none" xmi.id="Rtu9Pf873vUV" height="18"/>
+         </assocwidget>
+         <assocwidget indexa="1" indexb="1" usesdiagramusefillcolor="0" widgetaid="engNBP810Q1h" usesdiagramfillcolor="0" fillcolor="#ffff00" linecolor="#ff0000" seqnum="" totalcounta="2" xmi.id="BNbw07sD6goM" widgetbid="EnwQBV9aO1hm" totalcountb="2" type="510" textcolor="#000000" usefillcolor="1" linewidth="0" font="Sans Serif,9,-1,0,50,0,0,0,0,0">
+          <linepath layout="Polyline">
+           <startpoint startx="-1219" starty="-1138"/>
+           <endpoint endx="-1219" endy="-1212"/>
+          </linepath>
+          <floatingtext linecolor="none" usesdiagramfillcolor="1" linewidth="none" textcolor="none" usesdiagramusefillcolor="1" x="-1217" showstereotype="1" y="-1158" text="1" font="Sans Serif,9,-1,5,50,0,0,0,0,0" localid="jOQn4E99kQSU" pretext="" role="701" width="16" isinstance="0" posttext="" usefillcolor="1" fillcolor="none" xmi.id="WS1B0nT3cmI4" height="18"/>
+          <floatingtext linecolor="none" usesdiagramfillcolor="1" linewidth="none" textcolor="none" usesdiagramusefillcolor="1" x="-1217" showstereotype="1" y="-1210" text="1..*" font="Sans Serif,9,-1,5,50,0,0,0,0,0" localid="eJhrvD4ebSQd" pretext="" role="702" width="29" isinstance="0" posttext="" usefillcolor="1" fillcolor="none" xmi.id="gXkOyCsScued" height="18"/>
+         </assocwidget>
+         <assocwidget indexa="1" indexb="1" usesdiagramusefillcolor="0" widgetaid="diW6CtPDJYme" usesdiagramfillcolor="0" fillcolor="#ffff00" linecolor="none" seqnum="" totalcounta="2" xmi.id="f7eHtuLYD1N8" widgetbid="EnwQBV9aO1hm" totalcountb="2" type="503" textcolor="none" usefillcolor="1" linewidth="none" font="Sans Serif,9,-1,0,50,0,0,0,0,0">
+          <linepath layout="Polyline">
+           <startpoint startx="-1843" starty="-1154"/>
+           <endpoint endx="-1342" endy="-1212"/>
+          </linepath>
+         </assocwidget>
+         <assocwidget indexa="1" indexb="1" usesdiagramusefillcolor="0" widgetaid="engNBP810Q1h" usesdiagramfillcolor="0" fillcolor="#ffff00" linecolor="none" seqnum="" totalcounta="2" xmi.id="k7QhHGYYVvXr" widgetbid="JEOzOIej4jei" totalcountb="2" type="503" textcolor="none" usefillcolor="1" linewidth="none" font="Sans Serif,9,-1,0,50,0,0,0,0,0">
+          <linepath layout="Polyline">
+           <startpoint startx="-1313" starty="-946"/>
+           <endpoint endx="-1313" endy="-796"/>
+          </linepath>
+         </assocwidget>
+        </associations>
+       </diagram>
+      </diagrams>
+     </XMI.extension>
+    </UML:Model>
+    <UML:Model stereotype="folder" visibility="public" isSpecification="false" namespace="m1" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="Use Case View" name="Use Case View">
+     <UML:Namespace.ownedElement/>
+    </UML:Model>
+    <UML:Model stereotype="folder" visibility="public" isSpecification="false" namespace="m1" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="Component View" name="Component View">
+     <UML:Namespace.ownedElement/>
+    </UML:Model>
+    <UML:Model stereotype="folder" visibility="public" isSpecification="false" namespace="m1" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="Deployment View" name="Deployment View">
+     <UML:Namespace.ownedElement/>
+    </UML:Model>
+    <UML:Model stereotype="folder" visibility="public" isSpecification="false" namespace="m1" isAbstract="false" isLeaf="false" isRoot="false" xmi.id="Entity Relationship Model" name="Entity Relationship Model">
+     <UML:Namespace.ownedElement/>
+    </UML:Model>
+   </UML:Namespace.ownedElement>
+  </UML:Model>
+ </XMI.content>
+ <XMI.extensions xmi.extender="umbrello">
+  <docsettings viewid="eMrhtmxQL9ti" uniqueid="ZQ62ZmOHrmy6" documentation=""/>
+  <listview>
+   <listitem open="1" type="800" id="Views">
+    <listitem open="1" type="821" id="Component View"/>
+    <listitem open="1" type="827" id="Deployment View"/>
+    <listitem open="1" type="836" id="Entity Relationship Model"/>
+    <listitem open="1" type="801" id="Logical View">
+     <listitem open="0" type="807" id="eMrhtmxQL9ti" label="class diagram"/>
+     <listitem open="0" type="830" id="Datatypes">
+      <listitem open="1" type="829" id="2o3Nvu5w73LH"/>
+      <listitem open="1" type="829" id="xxNrXOQBjGqc"/>
+      <listitem open="1" type="829" id="14pkKgNMUOiP"/>
+      <listitem open="1" type="829" id="5ZY0sCJp7fge"/>
+      <listitem open="1" type="829" id="1CzRC2EGxJgJ"/>
+      <listitem open="1" type="829" id="JBsQqW5sauav"/>
+      <listitem open="1" type="829" id="InLNogdtD9u5"/>
+      <listitem open="1" type="829" id="hNUO5OvUuK5Y"/>
+      <listitem open="1" type="829" id="avF2HxRajkvX"/>
+      <listitem open="1" type="829" id="0S9bMjUvfjvu"/>
+      <listitem open="1" type="829" id="OWRbfJeyUWNJ"/>
+     </listitem>
+     <listitem open="1" type="813" id="diW6CtPDJYme">
+      <listitem open="0" type="814" id="dwNYGQ6s8ayJ"/>
+      <listitem open="0" type="814" id="SNWltIP8Ww1T"/>
+      <listitem open="0" type="814" id="Po6C365h2SFH"/>
+     </listitem>
+     <listitem open="1" type="813" id="rJ9xt7GLSm5L">
+      <listitem open="0" type="814" id="iAO81SmHl5R7"/>
+     </listitem>
+     <listitem open="1" type="813" id="JEOzOIej4jei"/>
+     <listitem open="1" type="813" id="VnF3RbB6QVD2">
+      <listitem open="0" type="815" id="FzAr3QtWC7Zd"/>
+     </listitem>
+     <listitem open="1" type="813" id="engNBP810Q1h">
+      <listitem open="0" type="815" id="KA3a3wxy0j4v"/>
+      <listitem open="0" type="815" id="0xV1XQDUTQRx"/>
+      <listitem open="0" type="815" id="x3l6xHvZ3ZxE"/>
+     </listitem>
+     <listitem open="1" type="813" id="EnwQBV9aO1hm">
+      <listitem open="0" type="815" id="nZbEeU62FdYm"/>
+      <listitem open="0" type="815" id="PlXWZaoqkfWw"/>
+     </listitem>
+     <listitem open="1" type="813" id="JCsiEaStOLd7"/>
+    </listitem>
+    <listitem open="1" type="802" id="Use Case View"/>
+   </listitem>
+  </listview>
+  <codegeneration>
+   <codegenerator language="C++"/>
+  </codegeneration>
+ </XMI.extensions>
+</XMI>
