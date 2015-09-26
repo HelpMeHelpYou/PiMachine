@@ -52,7 +52,6 @@ int main(int argc, char** argv) {
     boost::program_options::notify(vm);
 
     boost::asio::ip::address_v4 address = boost::asio::ip::address_v4::from_string(DEFAULT_HOST_ADDRESS);
-    unsigned int port;
     std::string str;
 
     presets sets;
