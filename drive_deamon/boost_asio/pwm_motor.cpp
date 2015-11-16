@@ -25,9 +25,11 @@ bool pwm_motor::get_value(struct timeval current_time) {
         ppm = +usecs * abs(1000 - pwm_promille);
     else
         ppm -= usecs * abs(pwm_promille);
+   
     last_value = (ppm < 0);
     last_updated = current_time;
-
+   // printf ("%d\n",last_value);
+    
     return last_value;
 }
 
