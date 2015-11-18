@@ -1,4 +1,4 @@
-#Mon Nov 16 15:32:47 NOVT 2015
+#Wed Nov 18 22:19:31 NOVT 2015
 /home/lemz/Ivanov_VA/pimachine/drive_deamon/boost_asio/gpio/bcm2835-1.46/aclocal.m4=c1442543230000
 /home/lemz/Ivanov_VA/pimachine/drive_deamon/boost_asio/pwm_motor.h=c1443160611000
 /home/lemz/Ivanov_VA/pimachine/drive_deamon/boost_asio/gpio/bcm2835-1.46/examples/event/event.c=c1361600237000
@@ -17,6 +17,7 @@
 /home/lemz/Ivanov_VA/pimachine/drive_deamon/boost_asio/presets.h=c1443099350000
 /home/lemz/Ivanov_VA/pimachine/drive_deamon/boost_asio/gpio/bcm2835-1.46/ChangeLog=c1346396831000
 /home/lemz/Ivanov_VA/pimachine/drive_deamon/boost_asio/gpio/bcm2835-1.46/src/Makefile.am=c1425852593000
+/home/lemz/Ivanov_VA/pimachine/drive_deamon/boost_asio/drive_proto.h=c1447845338000
 /home/lemz/Ivanov_VA/pimachine/drive_deamon/boost_asio/gpio/bcm2835-1.46/doc/Makefile.in=c1442543231000
 /home/lemz/Ivanov_VA/pimachine/drive_deamon/boost_asio/bcm2835_lib_manager.cpp=c1443075345000
 /home/lemz/Ivanov_VA/pimachine/drive_deamon/boost_asio/gpio/bcm2835-1.46/examples/blink/blink.c=c1425853274000
@@ -28,7 +29,7 @@
 /home/lemz/Ivanov_VA/pimachine/drive_deamon/boost_asio/gpio/bcm2835-1.46/config.log=c1443074785000
 /home/lemz/Ivanov_VA/pimachine/drive_deamon/boost_asio/gpio/bcm2835-1.46/config.h=c1443074785000
 /home/lemz/Ivanov_VA/pimachine/drive_deamon/boost_asio/gpio/bcm2835-1.46/Makefile.in=c1442543231000
-/home/lemz/Ivanov_VA/pimachine/drive_deamon/boost_asio/main.cpp=c1443290894000
+/home/lemz/Ivanov_VA/pimachine/drive_deamon/boost_asio/main.cpp=c1447863569000
 /home/lemz/Ivanov_VA/pimachine/drive_deamon/boost_asio/gpio/bcm2835-1.46/config.h.in=c1442543239000
 /home/lemz/Ivanov_VA/pimachine/drive_deamon/boost_asio/gpio/bcm2835-1.46/missing=c1340490127000
 VERSION=1.3

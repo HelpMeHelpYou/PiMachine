@@ -19,14 +19,64 @@
 #include "config.h"
 #include "presets.h"
 #include "pwm_module.h"
+#include "drive_proto.h"
 
 /*
  * 
  */
-void client_session(boost::shared_ptr<boost::asio::ip::tcp::socket> sock) {
+void client_session(boost::shared_ptr<boost::asio::ip::tcp::socket> sock,pwm_module pwm) {
     while (true) {
         char data[512];
         size_t len = sock->read_some(boost::asio::buffer(data));
+        
+                switch (data[0])
+        {
+            case     machine_stop:
+                pwm.set_pwm (front_right,0);
+                pwm.set_pwm (front_left,0);
+                pwm.set_pwm (rear_right,0);
+                pwm.set_pwm (rear_left,0);
+                
+        
+                break;
+                
+            case     machine_forward:
+                
+                pwm.set_pwm (front_right,100);
+                pwm.set_pwm (front_left,100);
+                pwm.set_pwm (rear_right,100);
+                pwm.set_pwm (rear_left,100);
+                break;
+            case machine_backward:
+                
+                pwm.set_pwm (front_right,-100);
+                pwm.set_pwm (front_left,-100);
+                pwm.set_pwm (rear_right,-100);
+                pwm.set_pwm (rear_left,-100);
+                break;
+            case machine_left:
+                
+                pwm.set_pwm (front_right,-100);
+                pwm.set_pwm (front_left,100);
+                pwm.set_pwm (rear_right,-100);
+                pwm.set_pwm (rear_left,100);
+                break;
+            case machine_right:
+                
+                pwm.set_pwm (front_right,100);
+                pwm.set_pwm (front_left,-100);      
+                pwm.set_pwm (rear_right,100);
+                pwm.set_pwm (rear_left,-100);
+                break;
+            
+                
+           
+                        
+                
+                 
+        }
+        
+        
         if (len > 0)
             write(*sock, boost::asio::buffer("ok", 2));
     }
@@ -50,11 +100,19 @@ int main(int argc, char** argv) {
     boost::program_options::variables_map vm;
     boost::program_options::store(boost::program_options::parse_command_line(argc, argv, desc), vm);
     boost::program_options::notify(vm);
+    
+    
 
     boost::asio::ip::address_v4 address = boost::asio::ip::address_v4::from_string(DEFAULT_HOST_ADDRESS);
     std::string str;
+    if (vm.count("help")) {
+        std::cout << desc << "\n";
+        exit(0);
+    }
 
     presets sets;
+    
+    
      
      
     if (vm.count("port")) {
@@ -108,7 +166,7 @@ int main(int argc, char** argv) {
     while (true) {
         boost::shared_ptr<boost::asio::ip::tcp::socket> sock(new boost::asio::ip::tcp::socket(service));
         acc.accept(*sock);
-        boost::thread(boost::bind(client_session, sock));
+        boost::thread(boost::bind(client_session, sock,pwm));
     }
 
 
