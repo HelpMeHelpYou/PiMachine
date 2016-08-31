@@ -6,9 +6,13 @@
  */
 
 #include "presets.h"
+
+#include <iostream>
+
 #include <boost/program_options/detail/config_file.hpp>
 #include <boost/program_options/parsers.hpp>
 #include <boost/property_tree/ini_parser.hpp>
+
 #include "config.h"
 
 presets::presets()  {
@@ -63,4 +67,5 @@ bool presets::load(std::string  filename)
 template< typename T > void presets::__load_value(T & value, std::string name,T  default_value)
 {
   value =  this->pt.get(boost::property_tree::path(name),default_value);
+  std::cout << "value loaded :" << name << " : " << value;
 }
