@@ -1,0 +1,16 @@
+Header		Gpio		alternative	props
+6		ground		ground		ground
+7		7		GPCLK0		4wd_driver_signal_0
+11 		0		no		4wd_driver_signal_1
+13		2		no		4wd_driver_signal_2
+14		ground		ground 		ground
+15		3		no 		4wd_driver_signal_3
+16		4 		no		4wd_driver_signal_4
+18		5 		no		4wd_driver_signal_5
+22		8 		no		4wd_driver_signal_6
+29		21 		no		4wd_driver_signal_7
+30		ground		ground		ground
+31 		22		no		4wd_driver_signal_8
+36		27		no		4wd_driver_signal_9
+37		25		no		4wd_driver_signal_10
+
