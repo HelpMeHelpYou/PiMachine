@@ -1,3 +1,48 @@
+# CMake and build trees
+build/
+build-*/
+*-build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CMakeUserPresets.json
+compile_commands.json
+
+# Compiled objects and binaries
 *.o
+*.obj
+*.lo
+*.a
+*.lib
+*.so
+*.so.*
+*.dll
+*.dylib
+*.dll.a
+*.exe
+*.out
+*.bin
 *.dep
+*.d
 moc*
+moc_*
+*.moc
+ui_*.h
+qrc_*.cpp
+
+# Known output binaries
+/drive_deamon/pirobocar
+/readDHT/readDHT
+
+# Qt Creator / IDE user files
+*.user
+*.pro.user
+CMakeLists.txt.user
+*.autosave
+
+# Editor and OS backups
+*~
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
