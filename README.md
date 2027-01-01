@@ -18,7 +18,7 @@ The repository contains:
 | --- | --- |
 | `drive_deamon/boost_asio/` | Main drive daemon (`pirobocar`): Boost.Asio TCP server + software PWM over `bcm2835` GPIO |
 | `drive_deamon/` | CMake stub / NetBeans project leftovers |
-| `drive_controll_terminal/drive_terminal/` | Qt GUI client (`drive_terminal`) for sending drive commands |
+| `drive_controll_terminal/` | CMake project for the Qt GUI client (`drive_terminal`) that sends drive commands |
 | `drive_protocol/` | Shared protocol header `drive_proto.h` with the drive command enum |
 | `project/` | Early CMake skeleton (`PiCar`) |
 | `readDHT/` | DHT11/DHT22 sensor reader in C and logging shell scripts |
@@ -95,7 +95,9 @@ builds only a placeholder `main.cpp`.
 
 ### Qt control terminal (`drive_controll_terminal/drive_terminal`)
 
-Qt Widgets + Network application (Qt Creator project `drive_terminal.pro`).
+Qt Widgets + Network application, built with CMake
+(`drive_controll_terminal/CMakeLists.txt`). The CMake project picks Qt 6 if
+it is installed and otherwise falls back to Qt 5.
 
 - Enter host address and port, press **Connect** / **Disconnect**.
 - Direction buttons (**Forward**, **Backward**, **Left**, **Right**) send the
@@ -105,8 +107,15 @@ Qt Widgets + Network application (Qt Creator project `drive_terminal.pro`).
   (`send_command`); interfaces `iconnect` and `imachine_controll` decouple
   the UI from the network layer.
 
-Build with Qt 5 (`qmake drive_terminal.pro && make` or open the `.pro` file
-in Qt Creator). Target binary: `drive_terminal`.
+Build with CMake:
+
+```sh
+cmake -S drive_controll_terminal -B drive_controll_terminal/build
+cmake --build drive_controll_terminal/build
+```
+
+If Qt is not installed in a standard location, pass its prefix via
+`-DCMAKE_PREFIX_PATH=<path-to-qt>`. Target binary: `drive_terminal`.
 
 ### Temperature / humidity sensor (`readDHT`)
 
@@ -165,7 +174,7 @@ one.
 - The top-level `drive_deamon` CMake target does not build the real daemon
   sources; the full daemon lives in `drive_deamon/boost_asio/` and is built
   with the NetBeans-generated `Makefile` / `nbproject`.
-- Generated artifacts (CMake caches, object files, Qt `.pro.user`, logs,
+- Generated artifacts (CMake caches, object files, logs,
   editor backups `*~`) are committed in the repository.
 - Many files are stored with different line endings, so a fresh checkout on
   Windows may show every file as modified in `git status`.
