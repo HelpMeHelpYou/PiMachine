@@ -115,7 +115,15 @@ cmake --build drive_controll_terminal/build
 ```
 
 If Qt is not installed in a standard location, pass its prefix via
-`-DCMAKE_PREFIX_PATH=<path-to-qt>`. Target binary: `drive_terminal`.
+`-DCMAKE_PREFIX_PATH=<path-to-qt>`, for example on Windows with the default
+Qt installation:
+
+```sh
+cmake -S drive_controll_terminal -B drive_controll_terminal/build -DCMAKE_PREFIX_PATH=C:/Qt/6.8.0/msvc2022_64
+cmake --build drive_controll_terminal/build --config Release
+```
+
+Target binary: `drive_terminal`.
 
 ### Temperature / humidity sensor (`readDHT`)
 
