@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 
 project(drive_controll_terminal VERSION 1.0 LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(CMAKE_AUTOMOC ON)
@@ -36,10 +36,17 @@ target_link_libraries(drive_terminal PRIVATE
     Qt${QT_VERSION_MAJOR}::Network
 )
 
-set_target_properties(drive_terminal PROPERTIES
-    WIN32_EXECUTABLE TRUE
-    MACOSX_BUNDLE TRUE
-)
+if(WIN32)
+    set_target_properties(drive_terminal PROPERTIES WIN32_EXECUTABLE TRUE)
+endif()
+
+if(APPLE)
+    set_target_properties(drive_terminal PROPERTIES MACOSX_BUNDLE TRUE)
+endif()
+
+if(QT_VERSION_MAJOR GREATER_EQUAL 6)
+    qt_finalize_executable(drive_terminal)
+endif()
 
 install(TARGETS drive_terminal
     RUNTIME DESTINATION bin

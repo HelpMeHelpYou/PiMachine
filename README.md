@@ -99,10 +99,16 @@ Qt Widgets + Network application, built with CMake
 (`drive_controll_terminal/CMakeLists.txt`). The CMake project picks Qt 6 if
 it is installed and otherwise falls back to Qt 5.
 
-- Enter host address and port, press **Connect** / **Disconnect**.
+See [`drive_controll_terminal/README.md`](drive_controll_terminal/README.md)
+for the detailed build, deployment and usage instructions.
+
+- Enter IP address and port, press **Connect** / **Disconnect**. Address and
+  port are validated before connecting; connection errors are shown in the
+  status label.
 - Direction buttons (**Forward**, **Backward**, **Left**, **Right**) send the
   corresponding command while pressed and `machine_stop` when released;
-  **Stop** sends `machine_stop`.
+  **Stop** sends `machine_stop`. Direction controls are enabled only while
+  connected.
 - `tcp_client` extends `QTcpSocket` and writes a single byte
   (`send_command`); interfaces `iconnect` and `imachine_controll` decouple
   the UI from the network layer.
@@ -182,8 +188,8 @@ one.
 - The top-level `drive_deamon` CMake target does not build the real daemon
   sources; the full daemon lives in `drive_deamon/boost_asio/` and is built
   with the NetBeans-generated `Makefile` / `nbproject`.
-- Generated artifacts (CMake caches, object files, logs,
-  editor backups `*~`) are committed in the repository.
+- Build artifacts (CMake caches, object files, binaries, editor backups) are
+  ignored by `.gitignore` and are not tracked.
 - Many files are stored with different line endings, so a fresh checkout on
-  Windows may show every file as modified in `git status`.
+  Windows may show some files as modified in `git status`.
 - `project/` is only a stub (`PiCar.c` returns 0).
